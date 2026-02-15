@@ -1,20 +1,25 @@
 (* ::Package:: *)
 
 (* ::Input:: *)
-(*(* =========================================================*)*)
-(*(*Elvis Bifunction Model*)*)
-(*(* =========================================================*)*)
-(*(*Convex Bifunctions*)*)
+(*(*Elvis Bifunction Visualization Code*)(*Convex Bifunctions*)*)
 (*L0[x_,y_,\[Alpha]_,\[Beta]_,\[Delta]0_]:=\[Delta]0+(x^2)/\[Alpha]^2+(y^2)/\[Beta]^2;*)
 (*L1[x_,y_,\[Gamma]_,\[Eta]_,\[Delta]1_]:=\[Delta]1+(x^2)/\[Gamma]^2+(y^2)/\[Eta]^2;*)
-(**)
+
+
+(* ::Input:: *)
 (*(*Bifunction Terms*)*)
 (*F0[r0_,x_,y_,\[Alpha]_,\[Beta]_,\[Delta]0_]:=r0*L0[x/r0,y/r0,\[Alpha],\[Beta],\[Delta]0];*)
 (*F1[r1_,x_,y_,\[Gamma]_,\[Eta]_,\[Delta]1_]:=r1*L1[x/r1,y/r1,\[Gamma],\[Eta],\[Delta]1];*)
 (**)
+
+
+(* ::Input:: *)
 (*(*Objective Function*)*)
 (*totalmin[x_,x0_,y0_,x1_,y1_,r0_,r1_,\[Alpha]_,\[Beta]_,\[Gamma]_,\[Eta]_,\[Delta]0_,\[Delta]1_]:=F0[r0,x-x0,-y0,\[Alpha],\[Beta],\[Delta]0]+F1[r1,x1-x,y1,\[Gamma],\[Eta],\[Delta]1];*)
 (**)
+
+
+(* ::Input:: *)
 (*(*Optimizer Function*)*)
 (*findOptimalX[x0_,y0_,x1_,y1_,\[Alpha]_,\[Beta]_,\[Gamma]_,\[Eta]_,\[Delta]0_,\[Delta]1_]:=Module[{sol,rules,xOpt,r0Opt,r1Opt},If[And@@NumericQ/@{x0,y0,x1,y1,\[Alpha],\[Beta],\[Gamma],\[Eta],\[Delta]0,\[Delta]1},sol=NMinimize[{totalmin[x,x0,y0,x1,y1,r0,r1,\[Alpha],\[Beta],\[Gamma],\[Eta],\[Delta]0,\[Delta]1],r0>0&&r1>0},{x,r0,r1},AccuracyGoal->5];*)
 (*If[ListQ[sol]&&Length[sol]>=2,rules=sol[[2]];*)
@@ -23,13 +28,16 @@
 (*r1Opt=r1/. rules;*)
 (*{xOpt,r0Opt,r1Opt},Missing["No solution"]],Missing["Invalid parameters"]]];*)
 (**)
-(**)
 
 
 (* ::Input:: *)
 (*(*Gradients for Normal Vectors*)*)
 (*gradL0[x_,y_,\[Alpha]_,\[Beta]_]:={2 x/\[Alpha]^2,2 y/\[Beta]^2};*)
 (*gradL1[x_,y_,\[Gamma]_,\[Eta]_]:={2 x/\[Gamma]^2,2 y/\[Eta]^2};*)
+
+
+(* ::Input:: *)
+(*k/.Last@Solve[x0^2/(a k)^2+y0^2/(b k)^2==1,k]*)
 (**)
 
 
@@ -37,10 +45,16 @@
 (*(*ScaleFactor[x0_,y0_,a_,b_]:=Sqrt[x0^2/a^2+y0^2/b^2];*)*)
 (*ScaleFactor[x_,y_,a_,b_,\[Delta]_:0]:=Sqrt[\[Delta]+x^2/a^2+y^2/b^2];*)
 (*Angles[x0_,y0_,a_,b_]:={u,-u-Pi}/. u->ArcTan[x0 b,y0 a];*)
+(**)
 
 
 (* ::Input:: *)
+(*(*HalfArcAbove[x_,y_,a_,b_]:=Module[{u=ArcTan[x b,y a]},{u+Pi/2,u-Pi/2}];*)
+(*HalfArcBelow[x_,y_,a_,b_]:=Module[{u=ArcTan[x b,y a]},{u-Pi/2,u+Pi/2}];*)*)
 (**)
+
+
+(* ::Input:: *)
 (*(*Derivatives F0, F1*)*)
 (*partialF0[r0_,x0_,y0_,x_,\[Alpha]_,\[Beta]_,\[Delta]0_]:=Module[{v,gradL,Lval,dotProduct,dFdr0,dFdr1,dFdy},v={(x-x0)/r0,-y0/r0};(* (y-x0)/r0 assuming y={x,0}*)*)
 (*gradL=gradL0@@Join[v,{\[Alpha],\[Beta]}];(*\[Del]L0 evaluated at v*)*)
@@ -50,7 +64,9 @@
 (*dFdr1=0;(*\[PartialD]F\:2080/\[PartialD]r\:2081=0*)*)
 (*dFdy=(1/r0)*gradL;(*\[PartialD]F\:2080/\[PartialD]y=(1/r\:2080)\[Del]L\:2080*)*)
 (*{dFdr0,dFdr1,dFdy}];*)
-(**)
+
+
+(* ::Input:: *)
 (*partialF1[r1_,x_,x1_,y1_,\[Gamma]_,\[Eta]_,\[Delta]1_]:=Module[{v,gradL,Lval,dotProduct,dFdr0,dFdr1,dFdy},v={(x1-x)/r1,y1/r1};*)
 (*gradL=gradL1@@Join[v,{\[Gamma],\[Eta]}];*)
 (*Lval=L1@@Join[v,{\[Gamma],\[Eta],\[Delta]1}];*)
@@ -159,3 +175,7 @@
 (*Style["L1 Parameters",Bold],{{\[Gamma],1},0.1,5},{{\[Eta],2},0.1,5},Delimiter,*)
 (*Style["Common \[Delta] Parameter",Bold],{{\[Delta]0,0.1},0.1,5},{{\[Delta]1,0.2},0.2,5},Delimiter,*)
 (*{{useOptimalR,True,"Use Optimal r\:2080, r\:2081"},{True,False}},{{r0,1},0.1,10},{{r1,1},0.1,10}]]*)
+
+
+(* ::Input:: *)
+(*Failure["NoParse", <|"MessageTemplate" -> "No Wolfram Language translation found.", "MessageParameters" -> <||>, "Query" -> ""|>]*)
