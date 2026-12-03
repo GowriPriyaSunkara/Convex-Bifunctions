@@ -34,12 +34,11 @@ This implementation supports:
 
 Open in Mathematica / Wolfram Language:
 
-```wl
+
 Get["Convex_bifunctions.wl"];
 
 
-
-
+---
 ## Acknowledgements
 
 The Wolfram Language implementation presented in this repository
