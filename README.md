@@ -37,4 +37,10 @@ Open in Mathematica / Wolfram Language:
 ```wl
 Get["Convex_bifunctions.wl"];
 
+## Acknowledgements
+
+The Wolfram Language implementation presented in this repository
+was developed based on the work of Prof. Peter R. Wolenski,
+Clint Graham, and Claire Pearson on the generalized Elvis problem.
+
 
